@@ -1,0 +1,223 @@
+{
+  "sample_number": 1,
+  "job_id": "SYNTH-JC-001",
+  "note_quality": "clear",
+  "vehicle_category": "sedan",
+  "powertrain": "ice",
+  "raw_front_desk_note": "Front brake pads squealing loudly under light braking; replace front ceramic pads and inspect rotors.",
+  "result": {
+    "ok": true,
+    "backend_used": "rule_based_fallback",
+    "model_used": "autofix-local-rules-v1",
+    "stopped_reason": "completed",
+    "steps_taken": 4,
+    "tool_calls_count": 4,
+    "max_tool_calls": 6,
+    "tool_calls_made": [
+      {
+        "step": 1,
+        "tool_name": "safety_checklist",
+        "arguments": {
+          "system": "brakes",
+          "vehicle_powertrain": "ice",
+          "work_notes": "Front brake pads squealing loudly under light braking; replace front ceramic pads and inspect rotors."
+        },
+        "status": "ok",
+        "summary": "ok: system=brakes, risk=high",
+        "raw_result": {
+          "status": "ok",
+          "system": "brakes",
+          "risk_level": "high",
+          "ppe_required": [
+            "Safety glasses",
+            "Nitrile gloves",
+            "Steel-toe boots",
+            "P2 dust respirator"
+          ],
+          "pre_work_checks": [
+            "Support vehicle on rated jack stands or two-post lift with safety locks engaged.",
+            "Do not use compressed air on brake dust; use brake-cleaner wash tray.",
+            "Inspect brake hoses, calipers, and rotor thickness against OEM minimum spec."
+          ],
+          "post_work_verification": [
+            "Pump brake pedal until firm before moving vehicle from bay.",
+            "Verify brake fluid reservoir level and inspect all bleeders for leaks.",
+            "Torque lug nuts to specification and perform low-speed brake check (human sign-off required)."
+          ],
+          "mandatory_signoff": true,
+          "message": "Standard safety checklist loaded for brakes.",
+          "error_code": null
+        }
+      },
+      {
+        "step": 2,
+        "tool_name": "parts_lookup",
+        "arguments": {
+          "query": "front brake pad",
+          "vehicle_category": "sedan",
+          "max_results": 3
+        },
+        "status": "ok",
+        "summary": "ok: 3 match(es), top=BRK-PAD-F01 ($58.0, in_stock)",
+        "raw_result": {
+          "status": "ok",
+          "matches": [
+            {
+              "sku": "BRK-PAD-F01",
+              "part_name": "Front Ceramic Brake Pad Set",
+              "system": "brakes",
+              "unit_price_usd": 58.0,
+              "stock_status": "in_stock",
+              "vehicle_category": "sedan"
+            },
+            {
+              "sku": "BRK-PAD-F02",
+              "part_name": "Front Heavy-Duty Brake Pad Set",
+              "system": "brakes",
+              "unit_price_usd": 74.5,
+              "stock_status": "in_stock",
+              "vehicle_category": "suv"
+            },
+            {
+              "sku": "BRK-PAD-R01",
+              "part_name": "Rear Brake Pad Set",
+              "system": "brakes",
+              "unit_price_usd": 49.0,
+              "stock_status": "in_stock",
+              "vehicle_category": "universal"
+            }
+          ],
+          "disclaimer": "Synthetic reference estimate only. Verify OEM fitment and price before advisor quote.",
+          "error": null
+        }
+      },
+      {
+        "step": 2,
+        "tool_name": "parts_lookup",
+        "arguments": {
+          "query": "brake rotor",
+          "vehicle_category": "sedan",
+          "max_results": 3
+        },
+        "status": "ok",
+        "summary": "ok: 3 match(es), top=BRK-ROT-F01 ($112.0, in_stock)",
+        "raw_result": {
+          "status": "ok",
+          "matches": [
+            {
+              "sku": "BRK-ROT-F01",
+              "part_name": "Front Vented Brake Rotor (Pair)",
+              "system": "brakes",
+              "unit_price_usd": 112.0,
+              "stock_status": "in_stock",
+              "vehicle_category": "sedan"
+            },
+            {
+              "sku": "BRK-FLD-DOT4",
+              "part_name": "DOT 4 Synthetic Brake Fluid (1L)",
+              "system": "brakes",
+              "unit_price_usd": 14.5,
+              "stock_status": "in_stock",
+              "vehicle_category": "universal"
+            },
+            {
+              "sku": "BRK-PAD-F01",
+              "part_name": "Front Ceramic Brake Pad Set",
+              "system": "brakes",
+              "unit_price_usd": 58.0,
+              "stock_status": "in_stock",
+              "vehicle_category": "sedan"
+            }
+          ],
+          "disclaimer": "Synthetic reference estimate only. Verify OEM fitment and price before advisor quote.",
+          "error": null
+        }
+      },
+      {
+        "step": 3,
+        "tool_name": "labour_hour_estimate",
+        "arguments": {
+          "operation_code": "BRK-PAD-F01",
+          "vehicle_category": "sedan",
+          "severity": "standard"
+        },
+        "status": "ok",
+        "summary": "ok: BRK-PAD-F01 (1.2 hrs, $102.0)",
+        "raw_result": {
+          "status": "ok",
+          "operation_code": "BRK-PAD-F01",
+          "operation_name": "Front Ceramic Brake Pad Set",
+          "estimated_hours": 1.2,
+          "hourly_rate_usd": 85.0,
+          "estimated_labour_cost_usd": 102.0,
+          "requires_advisor_approval": false,
+          "message": "Estimated using sedan multiplier (1.0x) and standard condition (1.0x).",
+          "error_code": null
+        }
+      }
+    ],
+    "draft": {
+      "summary": "Draft job card prepared for brakes (sedan) based on tool lookups.",
+      "vehicle_category": "sedan",
+      "powertrain": "ice",
+      "parts": [
+        {
+          "sku": "BRK-PAD-F01",
+          "part_name": "Front Ceramic Brake Pad Set",
+          "unit_price_usd": 58.0,
+          "stock_status": "in_stock",
+          "notes": ""
+        },
+        {
+          "sku": "BRK-ROT-F01",
+          "part_name": "Front Vented Brake Rotor (Pair)",
+          "unit_price_usd": 112.0,
+          "stock_status": "in_stock",
+          "notes": ""
+        }
+      ],
+      "labour": [
+        {
+          "operation_code": "BRK-PAD-F01",
+          "operation_name": "Front Ceramic Brake Pad Set",
+          "estimated_hours": 1.2,
+          "hourly_rate_usd": 85.0,
+          "estimated_labour_cost_usd": 102.0,
+          "requires_advisor_approval": false
+        }
+      ],
+      "total_estimated_hours": 1.2,
+      "total_estimated_labour_usd": 102.0,
+      "total_estimated_parts_usd": 170.0,
+      "safety": {
+        "status": "ok",
+        "system": "brakes",
+        "risk_level": "high",
+        "ppe_required": [
+          "Safety glasses",
+          "Nitrile gloves",
+          "Steel-toe boots",
+          "P2 dust respirator"
+        ],
+        "pre_work_checks": [
+          "Support vehicle on rated jack stands or two-post lift with safety locks engaged.",
+          "Do not use compressed air on brake dust; use brake-cleaner wash tray.",
+          "Inspect brake hoses, calipers, and rotor thickness against OEM minimum spec."
+        ],
+        "post_work_verification": [
+          "Pump brake pedal until firm before moving vehicle from bay.",
+          "Verify brake fluid reservoir level and inspect all bleeders for leaks.",
+          "Torque lug nuts to specification and perform low-speed brake check (human sign-off required)."
+        ],
+        "mandatory_signoff": true,
+        "message": "Standard safety checklist loaded for brakes."
+      },
+      "open_questions": [
+        "Confirm OEM fitment, customer approval, and bay schedule before starting work."
+      ],
+      "advisor_review_required": true
+    },
+    "error": null,
+    "raw_final_output": "{\n  \"summary\": \"Draft job card prepared for brakes (sedan) based on tool lookups.\",\n  \"vehicle_category\": \"sedan\",\n  \"powertrain\": \"ice\",\n  \"parts\": [\n    {\n      \"sku\": \"BRK-PAD-F01\",\n      \"part_name\": \"Front Ceramic Brake Pad Set\",\n      \"unit_price_usd\": 58.0,\n      \"stock_status\": \"in_stock\",\n      \"notes\": \"\"\n    },\n    {\n      \"sku\": \"BRK-ROT-F01\",\n      \"part_name\": \"Front Vented Brake Rotor (Pair)\",\n      \"unit_price_usd\": 112.0,\n      \"stock_status\": \"in_stock\",\n      \"notes\": \"\"\n    }\n  ],\n  \"labour\": [\n    {\n      \"operation_code\": \"BRK-PAD-F01\",\n      \"operation_name\": \"Front Ceramic Brake Pad Set\",\n      \"estimated_hours\": 1.2,\n      \"hourly_rate_usd\": 85.0,\n      \"estimated_labour_cost_usd\": 102.0,\n      \"requires_advisor_approval\": false\n    }\n  ],\n  \"total_estimated_hours\": 1.2,\n  \"total_estimated_labour_usd\": 102.0,\n  \"total_estimated_parts_usd\": 170.0,\n  \"safety\": {\n    \"status\": \"ok\",\n    \"system\": \"brakes\",\n    \"risk_level\": \"high\",\n    \"ppe_required\": [\n      \"Safety glasses\",\n      \"Nitrile gloves\",\n      \"Steel-toe boots\",\n      \"P2 dust respirator\"\n    ],\n    \"pre_work_checks\": [\n      \"Support vehicle on rated jack stands or two-post lift with safety locks engaged.\",\n      \"Do not use compressed air on brake dust; use brake-cleaner wash tray.\",\n      \"Inspect brake hoses, calipers, and rotor thickness against OEM minimum spec.\"\n    ],\n    \"post_work_verification\": [\n      \"Pump brake pedal until firm before moving vehicle from bay.\",\n      \"Verify brake fluid reservoir level and inspect all bleeders for leaks.\",\n      \"Torque lug nuts to specification and perform low-speed brake check (human sign-off required).\"\n    ],\n    \"mandatory_signoff\": true,\n    \"message\": \"Standard safety checklist loaded for brakes.\"\n  },\n  \"open_questions\": [\n    \"Confirm OEM fitment, customer approval, and bay schedule before starting work.\"\n  ],\n  \"advisor_review_required\": true\n}"
+  }
+}

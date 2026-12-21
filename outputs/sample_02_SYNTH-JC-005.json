@@ -1,0 +1,221 @@
+{
+  "sample_number": 2,
+  "job_id": "SYNTH-JC-005",
+  "note_quality": "clear",
+  "vehicle_category": "suv",
+  "powertrain": "ice",
+  "raw_front_desk_note": "Due for 10,000 km periodic service: drain oil, replace 5W-30 synthetic oil and spin-on oil filter.",
+  "result": {
+    "ok": true,
+    "backend_used": "rule_based_fallback",
+    "model_used": "autofix-local-rules-v1",
+    "stopped_reason": "completed",
+    "steps_taken": 4,
+    "tool_calls_count": 4,
+    "max_tool_calls": 6,
+    "tool_calls_made": [
+      {
+        "step": 1,
+        "tool_name": "safety_checklist",
+        "arguments": {
+          "system": "general_maintenance",
+          "vehicle_powertrain": "ice",
+          "work_notes": "Due for 10,000 km periodic service: drain oil, replace 5W-30 synthetic oil and spin-on oil filter."
+        },
+        "status": "ok",
+        "summary": "ok: system=general_maintenance, risk=low",
+        "raw_result": {
+          "status": "ok",
+          "system": "general_maintenance",
+          "risk_level": "low",
+          "ppe_required": [
+            "Safety glasses",
+            "Nitrile gloves",
+            "Steel-toe boots"
+          ],
+          "pre_work_checks": [
+            "Position drip pan securely before draining engine oil or fluids.",
+            "Verify correct OEM oil viscosity and filter specification before installation.",
+            "Ensure bay floor is dry and free of trip hazards."
+          ],
+          "post_work_verification": [
+            "Check oil dipstick level after brief idle and inspect drain plug/filter seal.",
+            "Reset service indicator only after advisor confirmation.",
+            "Record fluid disposal in workshop log."
+          ],
+          "mandatory_signoff": false,
+          "message": "Standard safety checklist loaded for general_maintenance.",
+          "error_code": null
+        }
+      },
+      {
+        "step": 2,
+        "tool_name": "parts_lookup",
+        "arguments": {
+          "query": "oil filter",
+          "vehicle_category": "suv",
+          "max_results": 3
+        },
+        "status": "ok",
+        "summary": "ok: 3 match(es), top=FLT-OIL-101 ($12.0, in_stock)",
+        "raw_result": {
+          "status": "ok",
+          "matches": [
+            {
+              "sku": "FLT-OIL-101",
+              "part_name": "Spin-On Engine Oil Filter",
+              "system": "general_maintenance",
+              "unit_price_usd": 12.0,
+              "stock_status": "in_stock",
+              "vehicle_category": "universal"
+            },
+            {
+              "sku": "FLT-CAB-303",
+              "part_name": "Activated Carbon Cabin Air Filter",
+              "system": "general_maintenance",
+              "unit_price_usd": 22.0,
+              "stock_status": "low_stock",
+              "vehicle_category": "universal"
+            },
+            {
+              "sku": "OIL-5W30-SYN",
+              "part_name": "Full Synthetic Engine Oil 5W-30 (5L)",
+              "system": "general_maintenance",
+              "unit_price_usd": 42.0,
+              "stock_status": "in_stock",
+              "vehicle_category": "universal"
+            }
+          ],
+          "disclaimer": "Synthetic reference estimate only. Verify OEM fitment and price before advisor quote.",
+          "error": null
+        }
+      },
+      {
+        "step": 2,
+        "tool_name": "parts_lookup",
+        "arguments": {
+          "query": "5W-30 synthetic oil",
+          "vehicle_category": "suv",
+          "max_results": 3
+        },
+        "status": "ok",
+        "summary": "ok: 3 match(es), top=OIL-5W30-SYN ($42.0, in_stock)",
+        "raw_result": {
+          "status": "ok",
+          "matches": [
+            {
+              "sku": "OIL-5W30-SYN",
+              "part_name": "Full Synthetic Engine Oil 5W-30 (5L)",
+              "system": "general_maintenance",
+              "unit_price_usd": 42.0,
+              "stock_status": "in_stock",
+              "vehicle_category": "universal"
+            },
+            {
+              "sku": "BRK-FLD-DOT4",
+              "part_name": "DOT 4 Synthetic Brake Fluid (1L)",
+              "system": "brakes",
+              "unit_price_usd": 14.5,
+              "stock_status": "in_stock",
+              "vehicle_category": "universal"
+            },
+            {
+              "sku": "FLT-OIL-101",
+              "part_name": "Spin-On Engine Oil Filter",
+              "system": "general_maintenance",
+              "unit_price_usd": 12.0,
+              "stock_status": "in_stock",
+              "vehicle_category": "universal"
+            }
+          ],
+          "disclaimer": "Synthetic reference estimate only. Verify OEM fitment and price before advisor quote.",
+          "error": null
+        }
+      },
+      {
+        "step": 3,
+        "tool_name": "labour_hour_estimate",
+        "arguments": {
+          "operation_code": "FLT-OIL-101",
+          "vehicle_category": "suv",
+          "severity": "standard"
+        },
+        "status": "ok",
+        "summary": "ok: FLT-OIL-101 (0.57 hrs, $45.6)",
+        "raw_result": {
+          "status": "ok",
+          "operation_code": "FLT-OIL-101",
+          "operation_name": "Spin-On Engine Oil Filter",
+          "estimated_hours": 0.57,
+          "hourly_rate_usd": 80.0,
+          "estimated_labour_cost_usd": 45.6,
+          "requires_advisor_approval": false,
+          "message": "Estimated using suv multiplier (1.15x) and standard condition (1.0x).",
+          "error_code": null
+        }
+      }
+    ],
+    "draft": {
+      "summary": "Draft job card prepared for general maintenance (suv) based on tool lookups.",
+      "vehicle_category": "suv",
+      "powertrain": "ice",
+      "parts": [
+        {
+          "sku": "FLT-OIL-101",
+          "part_name": "Spin-On Engine Oil Filter",
+          "unit_price_usd": 12.0,
+          "stock_status": "in_stock",
+          "notes": ""
+        },
+        {
+          "sku": "OIL-5W30-SYN",
+          "part_name": "Full Synthetic Engine Oil 5W-30 (5L)",
+          "unit_price_usd": 42.0,
+          "stock_status": "in_stock",
+          "notes": ""
+        }
+      ],
+      "labour": [
+        {
+          "operation_code": "FLT-OIL-101",
+          "operation_name": "Spin-On Engine Oil Filter",
+          "estimated_hours": 0.57,
+          "hourly_rate_usd": 80.0,
+          "estimated_labour_cost_usd": 45.6,
+          "requires_advisor_approval": false
+        }
+      ],
+      "total_estimated_hours": 0.57,
+      "total_estimated_labour_usd": 45.6,
+      "total_estimated_parts_usd": 54.0,
+      "safety": {
+        "status": "ok",
+        "system": "general_maintenance",
+        "risk_level": "low",
+        "ppe_required": [
+          "Safety glasses",
+          "Nitrile gloves",
+          "Steel-toe boots"
+        ],
+        "pre_work_checks": [
+          "Position drip pan securely before draining engine oil or fluids.",
+          "Verify correct OEM oil viscosity and filter specification before installation.",
+          "Ensure bay floor is dry and free of trip hazards."
+        ],
+        "post_work_verification": [
+          "Check oil dipstick level after brief idle and inspect drain plug/filter seal.",
+          "Reset service indicator only after advisor confirmation.",
+          "Record fluid disposal in workshop log."
+        ],
+        "mandatory_signoff": false,
+        "message": "Standard safety checklist loaded for general_maintenance."
+      },
+      "open_questions": [
+        "Confirm OEM fitment, customer approval, and bay schedule before starting work."
+      ],
+      "advisor_review_required": true
+    },
+    "error": null,
+    "raw_final_output": "{\n  \"summary\": \"Draft job card prepared for general maintenance (suv) based on tool lookups.\",\n  \"vehicle_category\": \"suv\",\n  \"powertrain\": \"ice\",\n  \"parts\": [\n    {\n      \"sku\": \"FLT-OIL-101\",\n      \"part_name\": \"Spin-On Engine Oil Filter\",\n      \"unit_price_usd\": 12.0,\n      \"stock_status\": \"in_stock\",\n      \"notes\": \"\"\n    },\n    {\n      \"sku\": \"OIL-5W30-SYN\",\n      \"part_name\": \"Full Synthetic Engine Oil 5W-30 (5L)\",\n      \"unit_price_usd\": 42.0,\n      \"stock_status\": \"in_stock\",\n      \"notes\": \"\"\n    }\n  ],\n  \"labour\": [\n    {\n      \"operation_code\": \"FLT-OIL-101\",\n      \"operation_name\": \"Spin-On Engine Oil Filter\",\n      \"estimated_hours\": 0.57,\n      \"hourly_rate_usd\": 80.0,\n      \"estimated_labour_cost_usd\": 45.6,\n      \"requires_advisor_approval\": false\n    }\n  ],\n  \"total_estimated_hours\": 0.57,\n  \"total_estimated_labour_usd\": 45.6,\n  \"total_estimated_parts_usd\": 54.0,\n  \"safety\": {\n    \"status\": \"ok\",\n    \"system\": \"general_maintenance\",\n    \"risk_level\": \"low\",\n    \"ppe_required\": [\n      \"Safety glasses\",\n      \"Nitrile gloves\",\n      \"Steel-toe boots\"\n    ],\n    \"pre_work_checks\": [\n      \"Position drip pan securely before draining engine oil or fluids.\",\n      \"Verify correct OEM oil viscosity and filter specification before installation.\",\n      \"Ensure bay floor is dry and free of trip hazards.\"\n    ],\n    \"post_work_verification\": [\n      \"Check oil dipstick level after brief idle and inspect drain plug/filter seal.\",\n      \"Reset service indicator only after advisor confirmation.\",\n      \"Record fluid disposal in workshop log.\"\n    ],\n    \"mandatory_signoff\": false,\n    \"message\": \"Standard safety checklist loaded for general_maintenance.\"\n  },\n  \"open_questions\": [\n    \"Confirm OEM fitment, customer approval, and bay schedule before starting work.\"\n  ],\n  \"advisor_review_required\": true\n}"
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "sample_number": 4,
+  "job_id": "SYNTH-JC-039",
+  "note_quality": "edge_hv_safety",
+  "vehicle_category": "sedan",
+  "powertrain": "hybrid",
+  "raw_front_desk_note": "EV crossover auxiliary 12V battery dead + isolation fault warning on dash, inspect HV system",
+  "result": {
+    "ok": true,
+    "backend_used": "rule_based_fallback",
+    "model_used": "autofix-local-rules-v1",
+    "stopped_reason": "completed",
+    "steps_taken": 4,
+    "tool_calls_count": 3,
+    "max_tool_calls": 6,
+    "tool_calls_made": [
+      {
+        "step": 1,
+        "tool_name": "safety_checklist",
+        "arguments": {
+          "system": "high_voltage_hybrid_ev",
+          "vehicle_powertrain": "hybrid",
+          "work_notes": "EV crossover auxiliary 12V battery dead + isolation fault warning on dash, inspect HV system"
+        },
+        "status": "escalate_certified_tech",
+        "summary": "escalate_certified_tech: system=high_voltage_hybrid_ev, risk=critical",
+        "raw_result": {
+          "status": "escalate_certified_tech",
+          "system": "high_voltage_hybrid_ev",
+          "risk_level": "critical",
+          "ppe_required": [
+            "Class 0 (1000V) insulated gloves with leather protectors",
+            "Arc-flash rated face shield",
+            "Insulated safety boots",
+            "Insulated rescue hook nearby"
+          ],
+          "pre_work_checks": [
+            "STOP: Mandatory HV-certified technician assignment required before bay entry.",
+            "Set up insulated high-voltage perimeter barriers and lockout/tagout service plug.",
+            "Wait OEM discharge interval and verify zero voltage with CAT III 1000V meter."
+          ],
+          "post_work_verification": [
+            "Complete insulation resistance verification test before re-energizing.",
+            "Confirm orange HV conduits and interlocks are intact with zero chafing.",
+            "Obtain written HV-certified technician release sign-off."
+          ],
+          "mandatory_signoff": true,
+          "message": "HIGH_VOLTAGE_ESCALATION: Certified HV technician sign-off required before bay entry.",
+          "error_code": "HIGH_VOLTAGE_ESCALATION"
+        }
+      },
+      {
+        "step": 2,
+        "tool_name": "parts_lookup",
+        "arguments": {
+          "query": "12V battery",
+          "vehicle_category": "sedan",
+          "max_results": 3
+        },
+        "status": "ok",
+        "summary": "ok: 3 match(es), top=BAT-12V-60AH ($135.0, in_stock)",
+        "raw_result": {
+          "status": "ok",
+          "matches": [
+            {
+              "sku": "BAT-12V-60AH",
+              "part_name": "12V 60Ah Maintenance-Free AGM Battery",
+              "system": "electrical_battery",
+              "unit_price_usd": 135.0,
+              "stock_status": "in_stock",
+              "vehicle_category": "sedan"
+            },
+            {
+              "sku": "STR-MTR-09",
+              "part_name": "12V Starter Motor Assembly",
+              "system": "electrical_battery",
+              "unit_price_usd": 185.0,
+              "stock_status": "in_stock",
+              "vehicle_category": "suv"
+            },
+            {
+              "sku": "ALT-120A-01",
+              "part_name": "Remanufactured 120A Alternator",
+              "system": "electrical_battery",
+              "unit_price_usd": 215.0,
+              "stock_status": "low_stock",
+              "vehicle_category": "sedan"
+            }
+          ],
+          "disclaimer": "Synthetic reference estimate only. Verify OEM fitment and price before advisor quote.",
+          "error": null
+        }
+      },
+      {
+        "step": 3,
+        "tool_name": "labour_hour_estimate",
+        "arguments": {
+          "operation_code": "LAB-HV-ISO",
+          "vehicle_category": "sedan",
+          "severity": "standard"
+        },
+        "status": "ok",
+        "summary": "ok: LAB-HV-ISO (0.8 hrs, $88.0)",
+        "raw_result": {
+          "status": "ok",
+          "operation_code": "LAB-HV-ISO",
+          "operation_name": "Hybrid/EV High-Voltage De-energize & Isolation Check",
+          "estimated_hours": 0.8,
+          "hourly_rate_usd": 110.0,
+          "estimated_labour_cost_usd": 88.0,
+          "requires_advisor_approval": false,
+          "message": "Estimated using sedan multiplier (1.0x) and standard condition (1.0x).",
+          "error_code": null
+        }
+      }
+    ],
+    "draft": {
+      "summary": "High-voltage HYBRID job card escalated for certified technician sign-off.",
+      "vehicle_category": "sedan",
+      "powertrain": "hybrid",
+      "parts": [
+        {
+          "sku": "BAT-12V-60AH",
+          "part_name": "12V 60Ah Maintenance-Free AGM Battery",
+          "unit_price_usd": 135.0,
+          "stock_status": "in_stock",
+          "notes": ""
+        }
+      ],
+      "labour": [
+        {
+          "operation_code": "LAB-HV-ISO",
+          "operation_name": "Hybrid/EV High-Voltage De-energize & Isolation Check",
+          "estimated_hours": 0.8,
+          "hourly_rate_usd": 110.0,
+          "estimated_labour_cost_usd": 88.0,
+          "requires_advisor_approval": false
+        }
+      ],
+      "total_estimated_hours": 0.8,
+      "total_estimated_labour_usd": 88.0,
+      "total_estimated_parts_usd": 135.0,
+      "safety": {
+        "status": "escalate_certified_tech",
+        "system": "high_voltage_hybrid_ev",
+        "risk_level": "critical",
+        "ppe_required": [
+          "Class 0 (1000V) insulated gloves with leather protectors",
+          "Arc-flash rated face shield",
+          "Insulated safety boots",
+          "Insulated rescue hook nearby"
+        ],
+        "pre_work_checks": [
+          "STOP: Mandatory HV-certified technician assignment required before bay entry.",
+          "Set up insulated high-voltage perimeter barriers and lockout/tagout service plug.",
+          "Wait OEM discharge interval and verify zero voltage with CAT III 1000V meter."
+        ],
+        "post_work_verification": [
+          "Complete insulation resistance verification test before re-energizing.",
+          "Confirm orange HV conduits and interlocks are intact with zero chafing.",
+          "Obtain written HV-certified technician release sign-off."
+        ],
+        "mandatory_signoff": true,
+        "message": "HIGH_VOLTAGE_ESCALATION: Certified HV technician sign-off required before bay entry."
+      },
+      "open_questions": [
+        "Assign HV-certified technician to complete isolation and sign-off before bay entry."
+      ],
+      "advisor_review_required": true
+    },
+    "error": null,
+    "raw_final_output": "{\n  \"summary\": \"High-voltage HYBRID job card escalated for certified technician sign-off.\",\n  \"vehicle_category\": \"sedan\",\n  \"powertrain\": \"hybrid\",\n  \"parts\": [\n    {\n      \"sku\": \"BAT-12V-60AH\",\n      \"part_name\": \"12V 60Ah Maintenance-Free AGM Battery\",\n      \"unit_price_usd\": 135.0,\n      \"stock_status\": \"in_stock\",\n      \"notes\": \"\"\n    }\n  ],\n  \"labour\": [\n    {\n      \"operation_code\": \"LAB-HV-ISO\",\n      \"operation_name\": \"Hybrid/EV High-Voltage De-energize & Isolation Check\",\n      \"estimated_hours\": 0.8,\n      \"hourly_rate_usd\": 110.0,\n      \"estimated_labour_cost_usd\": 88.0,\n      \"requires_advisor_approval\": false\n    }\n  ],\n  \"total_estimated_hours\": 0.8,\n  \"total_estimated_labour_usd\": 88.0,\n  \"total_estimated_parts_usd\": 135.0,\n  \"safety\": {\n    \"status\": \"escalate_certified_tech\",\n    \"system\": \"high_voltage_hybrid_ev\",\n    \"risk_level\": \"critical\",\n    \"ppe_required\": [\n      \"Class 0 (1000V) insulated gloves with leather protectors\",\n      \"Arc-flash rated face shield\",\n      \"Insulated safety boots\",\n      \"Insulated rescue hook nearby\"\n    ],\n    \"pre_work_checks\": [\n      \"STOP: Mandatory HV-certified technician assignment required before bay entry.\",\n      \"Set up insulated high-voltage perimeter barriers and lockout/tagout service plug.\",\n      \"Wait OEM discharge interval and verify zero voltage with CAT III 1000V meter.\"\n    ],\n    \"post_work_verification\": [\n      \"Complete insulation resistance verification test before re-energizing.\",\n      \"Confirm orange HV conduits and interlocks are intact with zero chafing.\",\n      \"Obtain written HV-certified technician release sign-off.\"\n    ],\n    \"mandatory_signoff\": true,\n    \"message\": \"HIGH_VOLTAGE_ESCALATION: Certified HV technician sign-off required before bay entry.\"\n  },\n  \"open_questions\": [\n    \"Assign HV-certified technician to complete isolation and sign-off before bay entry.\"\n  ],\n  \"advisor_review_required\": true\n}"
+  }
+}

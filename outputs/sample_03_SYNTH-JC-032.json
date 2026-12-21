@@ -1,0 +1,122 @@
+{
+  "sample_number": 3,
+  "job_id": "SYNTH-JC-032",
+  "note_quality": "messy_unclear_fault",
+  "vehicle_category": "suv",
+  "powertrain": "ice",
+  "raw_front_desk_note": "car makes a weird clunk-whirring noise sometimes when turning or maybe braking?? customer not sure",
+  "result": {
+    "ok": true,
+    "backend_used": "rule_based_fallback",
+    "model_used": "autofix-local-rules-v1",
+    "stopped_reason": "completed",
+    "steps_taken": 3,
+    "tool_calls_count": 2,
+    "max_tool_calls": 6,
+    "tool_calls_made": [
+      {
+        "step": 1,
+        "tool_name": "safety_checklist",
+        "arguments": {
+          "system": "general_maintenance",
+          "vehicle_powertrain": "ice",
+          "work_notes": "car makes a weird clunk-whirring noise sometimes when turning or maybe braking?? customer not sure"
+        },
+        "status": "ok",
+        "summary": "ok: system=general_maintenance, risk=low",
+        "raw_result": {
+          "status": "ok",
+          "system": "general_maintenance",
+          "risk_level": "low",
+          "ppe_required": [
+            "Safety glasses",
+            "Nitrile gloves",
+            "Steel-toe boots"
+          ],
+          "pre_work_checks": [
+            "Position drip pan securely before draining engine oil or fluids.",
+            "Verify correct OEM oil viscosity and filter specification before installation.",
+            "Ensure bay floor is dry and free of trip hazards."
+          ],
+          "post_work_verification": [
+            "Check oil dipstick level after brief idle and inspect drain plug/filter seal.",
+            "Reset service indicator only after advisor confirmation.",
+            "Record fluid disposal in workshop log."
+          ],
+          "mandatory_signoff": false,
+          "message": "Standard safety checklist loaded for general_maintenance.",
+          "error_code": null
+        }
+      },
+      {
+        "step": 2,
+        "tool_name": "labour_hour_estimate",
+        "arguments": {
+          "operation_code": "car makes a weird clunk-whirring noise sometimes when turning or maybe braking?? customer not sure",
+          "vehicle_category": "suv",
+          "severity": "standard"
+        },
+        "status": "requires_inspection",
+        "summary": "requires_inspection: LAB-DIAG-GEN (1.0 hrs, $85.0)",
+        "raw_result": {
+          "status": "requires_inspection",
+          "operation_code": "LAB-DIAG-GEN",
+          "operation_name": "General OBD-II & Visual Diagnostic Inspection",
+          "estimated_hours": 1.0,
+          "hourly_rate_usd": 85.0,
+          "estimated_labour_cost_usd": 85.0,
+          "requires_advisor_approval": true,
+          "message": "Vague symptom detected; defaulting safely to 1.0 hr diagnostic inspection instead of guessing repair time.",
+          "error_code": "UNCLEAR_FAULT_INSPECTION"
+        }
+      }
+    ],
+    "draft": {
+      "summary": "Unclear fault noted; drafted 1.0 hr diagnostic inspection pending advisor clarification.",
+      "vehicle_category": "suv",
+      "powertrain": "ice",
+      "parts": [],
+      "labour": [
+        {
+          "operation_code": "LAB-DIAG-GEN",
+          "operation_name": "General OBD-II & Visual Diagnostic Inspection",
+          "estimated_hours": 1.0,
+          "hourly_rate_usd": 85.0,
+          "estimated_labour_cost_usd": 85.0,
+          "requires_advisor_approval": true
+        }
+      ],
+      "total_estimated_hours": 1.0,
+      "total_estimated_labour_usd": 85.0,
+      "total_estimated_parts_usd": 0.0,
+      "safety": {
+        "status": "ok",
+        "system": "general_maintenance",
+        "risk_level": "low",
+        "ppe_required": [
+          "Safety glasses",
+          "Nitrile gloves",
+          "Steel-toe boots"
+        ],
+        "pre_work_checks": [
+          "Position drip pan securely before draining engine oil or fluids.",
+          "Verify correct OEM oil viscosity and filter specification before installation.",
+          "Ensure bay floor is dry and free of trip hazards."
+        ],
+        "post_work_verification": [
+          "Check oil dipstick level after brief idle and inspect drain plug/filter seal.",
+          "Reset service indicator only after advisor confirmation.",
+          "Record fluid disposal in workshop log."
+        ],
+        "mandatory_signoff": false,
+        "message": "Standard safety checklist loaded for general_maintenance."
+      },
+      "open_questions": [
+        "Note lacks a confirmed root cause; obtain customer approval for 1.0 hr diagnostic inspection first."
+      ],
+      "advisor_review_required": true
+    },
+    "error": null,
+    "raw_final_output": "{\n  \"summary\": \"Unclear fault noted; drafted 1.0 hr diagnostic inspection pending advisor clarification.\",\n  \"vehicle_category\": \"suv\",\n  \"powertrain\": \"ice\",\n  \"parts\": [],\n  \"labour\": [\n    {\n      \"operation_code\": \"LAB-DIAG-GEN\",\n      \"operation_name\": \"General OBD-II & Visual Diagnostic Inspection\",\n      \"estimated_hours\": 1.0,\n      \"hourly_rate_usd\": 85.0,\n      \"estimated_labour_cost_usd\": 85.0,\n      \"requires_advisor_approval\": true\n    }\n  ],\n  \"total_estimated_hours\": 1.0,\n  \"total_estimated_labour_usd\": 85.0,\n  \"total_estimated_parts_usd\": 0,\n  \"safety\": {\n    \"status\": \"ok\",\n    \"system\": \"general_maintenance\",\n    \"risk_level\": \"low\",\n    \"ppe_required\": [\n      \"Safety glasses\",\n      \"Nitrile gloves\",\n      \"Steel-toe boots\"\n    ],\n    \"pre_work_checks\": [\n      \"Position drip pan securely before draining engine oil or fluids.\",\n      \"Verify correct OEM oil viscosity and filter specification before installation.\",\n      \"Ensure bay floor is dry and free of trip hazards.\"\n    ],\n    \"post_work_verification\": [\n      \"Check oil dipstick level after brief idle and inspect drain plug/filter seal.\",\n      \"Reset service indicator only after advisor confirmation.\",\n      \"Record fluid disposal in workshop log.\"\n    ],\n    \"mandatory_signoff\": false,\n    \"message\": \"Standard safety checklist loaded for general_maintenance.\"\n  },\n  \"open_questions\": [\n    \"Note lacks a confirmed root cause; obtain customer approval for 1.0 hr diagnostic inspection first.\"\n  ],\n  \"advisor_review_required\": true\n}"
+  }
+}

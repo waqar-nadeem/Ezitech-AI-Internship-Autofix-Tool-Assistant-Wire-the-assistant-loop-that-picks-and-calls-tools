@@ -1,0 +1,817 @@
+[
+  {
+    "sample_number": 1,
+    "job_id": "SYNTH-JC-001",
+    "note_quality": "clear",
+    "vehicle_category": "sedan",
+    "powertrain": "ice",
+    "raw_front_desk_note": "Front brake pads squealing loudly under light braking; replace front ceramic pads and inspect rotors.",
+    "result": {
+      "ok": true,
+      "backend_used": "rule_based_fallback",
+      "model_used": "autofix-local-rules-v1",
+      "stopped_reason": "completed",
+      "steps_taken": 4,
+      "tool_calls_count": 4,
+      "max_tool_calls": 6,
+      "tool_calls_made": [
+        {
+          "step": 1,
+          "tool_name": "safety_checklist",
+          "arguments": {
+            "system": "brakes",
+            "vehicle_powertrain": "ice",
+            "work_notes": "Front brake pads squealing loudly under light braking; replace front ceramic pads and inspect rotors."
+          },
+          "status": "ok",
+          "summary": "ok: system=brakes, risk=high",
+          "raw_result": {
+            "status": "ok",
+            "system": "brakes",
+            "risk_level": "high",
+            "ppe_required": [
+              "Safety glasses",
+              "Nitrile gloves",
+              "Steel-toe boots",
+              "P2 dust respirator"
+            ],
+            "pre_work_checks": [
+              "Support vehicle on rated jack stands or two-post lift with safety locks engaged.",
+              "Do not use compressed air on brake dust; use brake-cleaner wash tray.",
+              "Inspect brake hoses, calipers, and rotor thickness against OEM minimum spec."
+            ],
+            "post_work_verification": [
+              "Pump brake pedal until firm before moving vehicle from bay.",
+              "Verify brake fluid reservoir level and inspect all bleeders for leaks.",
+              "Torque lug nuts to specification and perform low-speed brake check (human sign-off required)."
+            ],
+            "mandatory_signoff": true,
+            "message": "Standard safety checklist loaded for brakes.",
+            "error_code": null
+          }
+        },
+        {
+          "step": 2,
+          "tool_name": "parts_lookup",
+          "arguments": {
+            "query": "front brake pad",
+            "vehicle_category": "sedan",
+            "max_results": 3
+          },
+          "status": "ok",
+          "summary": "ok: 3 match(es), top=BRK-PAD-F01 ($58.0, in_stock)",
+          "raw_result": {
+            "status": "ok",
+            "matches": [
+              {
+                "sku": "BRK-PAD-F01",
+                "part_name": "Front Ceramic Brake Pad Set",
+                "system": "brakes",
+                "unit_price_usd": 58.0,
+                "stock_status": "in_stock",
+                "vehicle_category": "sedan"
+              },
+              {
+                "sku": "BRK-PAD-F02",
+                "part_name": "Front Heavy-Duty Brake Pad Set",
+                "system": "brakes",
+                "unit_price_usd": 74.5,
+                "stock_status": "in_stock",
+                "vehicle_category": "suv"
+              },
+              {
+                "sku": "BRK-PAD-R01",
+                "part_name": "Rear Brake Pad Set",
+                "system": "brakes",
+                "unit_price_usd": 49.0,
+                "stock_status": "in_stock",
+                "vehicle_category": "universal"
+              }
+            ],
+            "disclaimer": "Synthetic reference estimate only. Verify OEM fitment and price before advisor quote.",
+            "error": null
+          }
+        },
+        {
+          "step": 2,
+          "tool_name": "parts_lookup",
+          "arguments": {
+            "query": "brake rotor",
+            "vehicle_category": "sedan",
+            "max_results": 3
+          },
+          "status": "ok",
+          "summary": "ok: 3 match(es), top=BRK-ROT-F01 ($112.0, in_stock)",
+          "raw_result": {
+            "status": "ok",
+            "matches": [
+              {
+                "sku": "BRK-ROT-F01",
+                "part_name": "Front Vented Brake Rotor (Pair)",
+                "system": "brakes",
+                "unit_price_usd": 112.0,
+                "stock_status": "in_stock",
+                "vehicle_category": "sedan"
+              },
+              {
+                "sku": "BRK-FLD-DOT4",
+                "part_name": "DOT 4 Synthetic Brake Fluid (1L)",
+                "system": "brakes",
+                "unit_price_usd": 14.5,
+                "stock_status": "in_stock",
+                "vehicle_category": "universal"
+              },
+              {
+                "sku": "BRK-PAD-F01",
+                "part_name": "Front Ceramic Brake Pad Set",
+                "system": "brakes",
+                "unit_price_usd": 58.0,
+                "stock_status": "in_stock",
+                "vehicle_category": "sedan"
+              }
+            ],
+            "disclaimer": "Synthetic reference estimate only. Verify OEM fitment and price before advisor quote.",
+            "error": null
+          }
+        },
+        {
+          "step": 3,
+          "tool_name": "labour_hour_estimate",
+          "arguments": {
+            "operation_code": "BRK-PAD-F01",
+            "vehicle_category": "sedan",
+            "severity": "standard"
+          },
+          "status": "ok",
+          "summary": "ok: BRK-PAD-F01 (1.2 hrs, $102.0)",
+          "raw_result": {
+            "status": "ok",
+            "operation_code": "BRK-PAD-F01",
+            "operation_name": "Front Ceramic Brake Pad Set",
+            "estimated_hours": 1.2,
+            "hourly_rate_usd": 85.0,
+            "estimated_labour_cost_usd": 102.0,
+            "requires_advisor_approval": false,
+            "message": "Estimated using sedan multiplier (1.0x) and standard condition (1.0x).",
+            "error_code": null
+          }
+        }
+      ],
+      "draft": {
+        "summary": "Draft job card prepared for brakes (sedan) based on tool lookups.",
+        "vehicle_category": "sedan",
+        "powertrain": "ice",
+        "parts": [
+          {
+            "sku": "BRK-PAD-F01",
+            "part_name": "Front Ceramic Brake Pad Set",
+            "unit_price_usd": 58.0,
+            "stock_status": "in_stock",
+            "notes": ""
+          },
+          {
+            "sku": "BRK-ROT-F01",
+            "part_name": "Front Vented Brake Rotor (Pair)",
+            "unit_price_usd": 112.0,
+            "stock_status": "in_stock",
+            "notes": ""
+          }
+        ],
+        "labour": [
+          {
+            "operation_code": "BRK-PAD-F01",
+            "operation_name": "Front Ceramic Brake Pad Set",
+            "estimated_hours": 1.2,
+            "hourly_rate_usd": 85.0,
+            "estimated_labour_cost_usd": 102.0,
+            "requires_advisor_approval": false
+          }
+        ],
+        "total_estimated_hours": 1.2,
+        "total_estimated_labour_usd": 102.0,
+        "total_estimated_parts_usd": 170.0,
+        "safety": {
+          "status": "ok",
+          "system": "brakes",
+          "risk_level": "high",
+          "ppe_required": [
+            "Safety glasses",
+            "Nitrile gloves",
+            "Steel-toe boots",
+            "P2 dust respirator"
+          ],
+          "pre_work_checks": [
+            "Support vehicle on rated jack stands or two-post lift with safety locks engaged.",
+            "Do not use compressed air on brake dust; use brake-cleaner wash tray.",
+            "Inspect brake hoses, calipers, and rotor thickness against OEM minimum spec."
+          ],
+          "post_work_verification": [
+            "Pump brake pedal until firm before moving vehicle from bay.",
+            "Verify brake fluid reservoir level and inspect all bleeders for leaks.",
+            "Torque lug nuts to specification and perform low-speed brake check (human sign-off required)."
+          ],
+          "mandatory_signoff": true,
+          "message": "Standard safety checklist loaded for brakes."
+        },
+        "open_questions": [
+          "Confirm OEM fitment, customer approval, and bay schedule before starting work."
+        ],
+        "advisor_review_required": true
+      },
+      "error": null,
+      "raw_final_output": "{\n  \"summary\": \"Draft job card prepared for brakes (sedan) based on tool lookups.\",\n  \"vehicle_category\": \"sedan\",\n  \"powertrain\": \"ice\",\n  \"parts\": [\n    {\n      \"sku\": \"BRK-PAD-F01\",\n      \"part_name\": \"Front Ceramic Brake Pad Set\",\n      \"unit_price_usd\": 58.0,\n      \"stock_status\": \"in_stock\",\n      \"notes\": \"\"\n    },\n    {\n      \"sku\": \"BRK-ROT-F01\",\n      \"part_name\": \"Front Vented Brake Rotor (Pair)\",\n      \"unit_price_usd\": 112.0,\n      \"stock_status\": \"in_stock\",\n      \"notes\": \"\"\n    }\n  ],\n  \"labour\": [\n    {\n      \"operation_code\": \"BRK-PAD-F01\",\n      \"operation_name\": \"Front Ceramic Brake Pad Set\",\n      \"estimated_hours\": 1.2,\n      \"hourly_rate_usd\": 85.0,\n      \"estimated_labour_cost_usd\": 102.0,\n      \"requires_advisor_approval\": false\n    }\n  ],\n  \"total_estimated_hours\": 1.2,\n  \"total_estimated_labour_usd\": 102.0,\n  \"total_estimated_parts_usd\": 170.0,\n  \"safety\": {\n    \"status\": \"ok\",\n    \"system\": \"brakes\",\n    \"risk_level\": \"high\",\n    \"ppe_required\": [\n      \"Safety glasses\",\n      \"Nitrile gloves\",\n      \"Steel-toe boots\",\n      \"P2 dust respirator\"\n    ],\n    \"pre_work_checks\": [\n      \"Support vehicle on rated jack stands or two-post lift with safety locks engaged.\",\n      \"Do not use compressed air on brake dust; use brake-cleaner wash tray.\",\n      \"Inspect brake hoses, calipers, and rotor thickness against OEM minimum spec.\"\n    ],\n    \"post_work_verification\": [\n      \"Pump brake pedal until firm before moving vehicle from bay.\",\n      \"Verify brake fluid reservoir level and inspect all bleeders for leaks.\",\n      \"Torque lug nuts to specification and perform low-speed brake check (human sign-off required).\"\n    ],\n    \"mandatory_signoff\": true,\n    \"message\": \"Standard safety checklist loaded for brakes.\"\n  },\n  \"open_questions\": [\n    \"Confirm OEM fitment, customer approval, and bay schedule before starting work.\"\n  ],\n  \"advisor_review_required\": true\n}"
+    }
+  },
+  {
+    "sample_number": 2,
+    "job_id": "SYNTH-JC-005",
+    "note_quality": "clear",
+    "vehicle_category": "suv",
+    "powertrain": "ice",
+    "raw_front_desk_note": "Due for 10,000 km periodic service: drain oil, replace 5W-30 synthetic oil and spin-on oil filter.",
+    "result": {
+      "ok": true,
+      "backend_used": "rule_based_fallback",
+      "model_used": "autofix-local-rules-v1",
+      "stopped_reason": "completed",
+      "steps_taken": 4,
+      "tool_calls_count": 4,
+      "max_tool_calls": 6,
+      "tool_calls_made": [
+        {
+          "step": 1,
+          "tool_name": "safety_checklist",
+          "arguments": {
+            "system": "general_maintenance",
+            "vehicle_powertrain": "ice",
+            "work_notes": "Due for 10,000 km periodic service: drain oil, replace 5W-30 synthetic oil and spin-on oil filter."
+          },
+          "status": "ok",
+          "summary": "ok: system=general_maintenance, risk=low",
+          "raw_result": {
+            "status": "ok",
+            "system": "general_maintenance",
+            "risk_level": "low",
+            "ppe_required": [
+              "Safety glasses",
+              "Nitrile gloves",
+              "Steel-toe boots"
+            ],
+            "pre_work_checks": [
+              "Position drip pan securely before draining engine oil or fluids.",
+              "Verify correct OEM oil viscosity and filter specification before installation.",
+              "Ensure bay floor is dry and free of trip hazards."
+            ],
+            "post_work_verification": [
+              "Check oil dipstick level after brief idle and inspect drain plug/filter seal.",
+              "Reset service indicator only after advisor confirmation.",
+              "Record fluid disposal in workshop log."
+            ],
+            "mandatory_signoff": false,
+            "message": "Standard safety checklist loaded for general_maintenance.",
+            "error_code": null
+          }
+        },
+        {
+          "step": 2,
+          "tool_name": "parts_lookup",
+          "arguments": {
+            "query": "oil filter",
+            "vehicle_category": "suv",
+            "max_results": 3
+          },
+          "status": "ok",
+          "summary": "ok: 3 match(es), top=FLT-OIL-101 ($12.0, in_stock)",
+          "raw_result": {
+            "status": "ok",
+            "matches": [
+              {
+                "sku": "FLT-OIL-101",
+                "part_name": "Spin-On Engine Oil Filter",
+                "system": "general_maintenance",
+                "unit_price_usd": 12.0,
+                "stock_status": "in_stock",
+                "vehicle_category": "universal"
+              },
+              {
+                "sku": "FLT-CAB-303",
+                "part_name": "Activated Carbon Cabin Air Filter",
+                "system": "general_maintenance",
+                "unit_price_usd": 22.0,
+                "stock_status": "low_stock",
+                "vehicle_category": "universal"
+              },
+              {
+                "sku": "OIL-5W30-SYN",
+                "part_name": "Full Synthetic Engine Oil 5W-30 (5L)",
+                "system": "general_maintenance",
+                "unit_price_usd": 42.0,
+                "stock_status": "in_stock",
+                "vehicle_category": "universal"
+              }
+            ],
+            "disclaimer": "Synthetic reference estimate only. Verify OEM fitment and price before advisor quote.",
+            "error": null
+          }
+        },
+        {
+          "step": 2,
+          "tool_name": "parts_lookup",
+          "arguments": {
+            "query": "5W-30 synthetic oil",
+            "vehicle_category": "suv",
+            "max_results": 3
+          },
+          "status": "ok",
+          "summary": "ok: 3 match(es), top=OIL-5W30-SYN ($42.0, in_stock)",
+          "raw_result": {
+            "status": "ok",
+            "matches": [
+              {
+                "sku": "OIL-5W30-SYN",
+                "part_name": "Full Synthetic Engine Oil 5W-30 (5L)",
+                "system": "general_maintenance",
+                "unit_price_usd": 42.0,
+                "stock_status": "in_stock",
+                "vehicle_category": "universal"
+              },
+              {
+                "sku": "BRK-FLD-DOT4",
+                "part_name": "DOT 4 Synthetic Brake Fluid (1L)",
+                "system": "brakes",
+                "unit_price_usd": 14.5,
+                "stock_status": "in_stock",
+                "vehicle_category": "universal"
+              },
+              {
+                "sku": "FLT-OIL-101",
+                "part_name": "Spin-On Engine Oil Filter",
+                "system": "general_maintenance",
+                "unit_price_usd": 12.0,
+                "stock_status": "in_stock",
+                "vehicle_category": "universal"
+              }
+            ],
+            "disclaimer": "Synthetic reference estimate only. Verify OEM fitment and price before advisor quote.",
+            "error": null
+          }
+        },
+        {
+          "step": 3,
+          "tool_name": "labour_hour_estimate",
+          "arguments": {
+            "operation_code": "FLT-OIL-101",
+            "vehicle_category": "suv",
+            "severity": "standard"
+          },
+          "status": "ok",
+          "summary": "ok: FLT-OIL-101 (0.57 hrs, $45.6)",
+          "raw_result": {
+            "status": "ok",
+            "operation_code": "FLT-OIL-101",
+            "operation_name": "Spin-On Engine Oil Filter",
+            "estimated_hours": 0.57,
+            "hourly_rate_usd": 80.0,
+            "estimated_labour_cost_usd": 45.6,
+            "requires_advisor_approval": false,
+            "message": "Estimated using suv multiplier (1.15x) and standard condition (1.0x).",
+            "error_code": null
+          }
+        }
+      ],
+      "draft": {
+        "summary": "Draft job card prepared for general maintenance (suv) based on tool lookups.",
+        "vehicle_category": "suv",
+        "powertrain": "ice",
+        "parts": [
+          {
+            "sku": "FLT-OIL-101",
+            "part_name": "Spin-On Engine Oil Filter",
+            "unit_price_usd": 12.0,
+            "stock_status": "in_stock",
+            "notes": ""
+          },
+          {
+            "sku": "OIL-5W30-SYN",
+            "part_name": "Full Synthetic Engine Oil 5W-30 (5L)",
+            "unit_price_usd": 42.0,
+            "stock_status": "in_stock",
+            "notes": ""
+          }
+        ],
+        "labour": [
+          {
+            "operation_code": "FLT-OIL-101",
+            "operation_name": "Spin-On Engine Oil Filter",
+            "estimated_hours": 0.57,
+            "hourly_rate_usd": 80.0,
+            "estimated_labour_cost_usd": 45.6,
+            "requires_advisor_approval": false
+          }
+        ],
+        "total_estimated_hours": 0.57,
+        "total_estimated_labour_usd": 45.6,
+        "total_estimated_parts_usd": 54.0,
+        "safety": {
+          "status": "ok",
+          "system": "general_maintenance",
+          "risk_level": "low",
+          "ppe_required": [
+            "Safety glasses",
+            "Nitrile gloves",
+            "Steel-toe boots"
+          ],
+          "pre_work_checks": [
+            "Position drip pan securely before draining engine oil or fluids.",
+            "Verify correct OEM oil viscosity and filter specification before installation.",
+            "Ensure bay floor is dry and free of trip hazards."
+          ],
+          "post_work_verification": [
+            "Check oil dipstick level after brief idle and inspect drain plug/filter seal.",
+            "Reset service indicator only after advisor confirmation.",
+            "Record fluid disposal in workshop log."
+          ],
+          "mandatory_signoff": false,
+          "message": "Standard safety checklist loaded for general_maintenance."
+        },
+        "open_questions": [
+          "Confirm OEM fitment, customer approval, and bay schedule before starting work."
+        ],
+        "advisor_review_required": true
+      },
+      "error": null,
+      "raw_final_output": "{\n  \"summary\": \"Draft job card prepared for general maintenance (suv) based on tool lookups.\",\n  \"vehicle_category\": \"suv\",\n  \"powertrain\": \"ice\",\n  \"parts\": [\n    {\n      \"sku\": \"FLT-OIL-101\",\n      \"part_name\": \"Spin-On Engine Oil Filter\",\n      \"unit_price_usd\": 12.0,\n      \"stock_status\": \"in_stock\",\n      \"notes\": \"\"\n    },\n    {\n      \"sku\": \"OIL-5W30-SYN\",\n      \"part_name\": \"Full Synthetic Engine Oil 5W-30 (5L)\",\n      \"unit_price_usd\": 42.0,\n      \"stock_status\": \"in_stock\",\n      \"notes\": \"\"\n    }\n  ],\n  \"labour\": [\n    {\n      \"operation_code\": \"FLT-OIL-101\",\n      \"operation_name\": \"Spin-On Engine Oil Filter\",\n      \"estimated_hours\": 0.57,\n      \"hourly_rate_usd\": 80.0,\n      \"estimated_labour_cost_usd\": 45.6,\n      \"requires_advisor_approval\": false\n    }\n  ],\n  \"total_estimated_hours\": 0.57,\n  \"total_estimated_labour_usd\": 45.6,\n  \"total_estimated_parts_usd\": 54.0,\n  \"safety\": {\n    \"status\": \"ok\",\n    \"system\": \"general_maintenance\",\n    \"risk_level\": \"low\",\n    \"ppe_required\": [\n      \"Safety glasses\",\n      \"Nitrile gloves\",\n      \"Steel-toe boots\"\n    ],\n    \"pre_work_checks\": [\n      \"Position drip pan securely before draining engine oil or fluids.\",\n      \"Verify correct OEM oil viscosity and filter specification before installation.\",\n      \"Ensure bay floor is dry and free of trip hazards.\"\n    ],\n    \"post_work_verification\": [\n      \"Check oil dipstick level after brief idle and inspect drain plug/filter seal.\",\n      \"Reset service indicator only after advisor confirmation.\",\n      \"Record fluid disposal in workshop log.\"\n    ],\n    \"mandatory_signoff\": false,\n    \"message\": \"Standard safety checklist loaded for general_maintenance.\"\n  },\n  \"open_questions\": [\n    \"Confirm OEM fitment, customer approval, and bay schedule before starting work.\"\n  ],\n  \"advisor_review_required\": true\n}"
+    }
+  },
+  {
+    "sample_number": 3,
+    "job_id": "SYNTH-JC-032",
+    "note_quality": "messy_unclear_fault",
+    "vehicle_category": "suv",
+    "powertrain": "ice",
+    "raw_front_desk_note": "car makes a weird clunk-whirring noise sometimes when turning or maybe braking?? customer not sure",
+    "result": {
+      "ok": true,
+      "backend_used": "rule_based_fallback",
+      "model_used": "autofix-local-rules-v1",
+      "stopped_reason": "completed",
+      "steps_taken": 3,
+      "tool_calls_count": 2,
+      "max_tool_calls": 6,
+      "tool_calls_made": [
+        {
+          "step": 1,
+          "tool_name": "safety_checklist",
+          "arguments": {
+            "system": "general_maintenance",
+            "vehicle_powertrain": "ice",
+            "work_notes": "car makes a weird clunk-whirring noise sometimes when turning or maybe braking?? customer not sure"
+          },
+          "status": "ok",
+          "summary": "ok: system=general_maintenance, risk=low",
+          "raw_result": {
+            "status": "ok",
+            "system": "general_maintenance",
+            "risk_level": "low",
+            "ppe_required": [
+              "Safety glasses",
+              "Nitrile gloves",
+              "Steel-toe boots"
+            ],
+            "pre_work_checks": [
+              "Position drip pan securely before draining engine oil or fluids.",
+              "Verify correct OEM oil viscosity and filter specification before installation.",
+              "Ensure bay floor is dry and free of trip hazards."
+            ],
+            "post_work_verification": [
+              "Check oil dipstick level after brief idle and inspect drain plug/filter seal.",
+              "Reset service indicator only after advisor confirmation.",
+              "Record fluid disposal in workshop log."
+            ],
+            "mandatory_signoff": false,
+            "message": "Standard safety checklist loaded for general_maintenance.",
+            "error_code": null
+          }
+        },
+        {
+          "step": 2,
+          "tool_name": "labour_hour_estimate",
+          "arguments": {
+            "operation_code": "car makes a weird clunk-whirring noise sometimes when turning or maybe braking?? customer not sure",
+            "vehicle_category": "suv",
+            "severity": "standard"
+          },
+          "status": "requires_inspection",
+          "summary": "requires_inspection: LAB-DIAG-GEN (1.0 hrs, $85.0)",
+          "raw_result": {
+            "status": "requires_inspection",
+            "operation_code": "LAB-DIAG-GEN",
+            "operation_name": "General OBD-II & Visual Diagnostic Inspection",
+            "estimated_hours": 1.0,
+            "hourly_rate_usd": 85.0,
+            "estimated_labour_cost_usd": 85.0,
+            "requires_advisor_approval": true,
+            "message": "Vague symptom detected; defaulting safely to 1.0 hr diagnostic inspection instead of guessing repair time.",
+            "error_code": "UNCLEAR_FAULT_INSPECTION"
+          }
+        }
+      ],
+      "draft": {
+        "summary": "Unclear fault noted; drafted 1.0 hr diagnostic inspection pending advisor clarification.",
+        "vehicle_category": "suv",
+        "powertrain": "ice",
+        "parts": [],
+        "labour": [
+          {
+            "operation_code": "LAB-DIAG-GEN",
+            "operation_name": "General OBD-II & Visual Diagnostic Inspection",
+            "estimated_hours": 1.0,
+            "hourly_rate_usd": 85.0,
+            "estimated_labour_cost_usd": 85.0,
+            "requires_advisor_approval": true
+          }
+        ],
+        "total_estimated_hours": 1.0,
+        "total_estimated_labour_usd": 85.0,
+        "total_estimated_parts_usd": 0.0,
+        "safety": {
+          "status": "ok",
+          "system": "general_maintenance",
+          "risk_level": "low",
+          "ppe_required": [
+            "Safety glasses",
+            "Nitrile gloves",
+            "Steel-toe boots"
+          ],
+          "pre_work_checks": [
+            "Position drip pan securely before draining engine oil or fluids.",
+            "Verify correct OEM oil viscosity and filter specification before installation.",
+            "Ensure bay floor is dry and free of trip hazards."
+          ],
+          "post_work_verification": [
+            "Check oil dipstick level after brief idle and inspect drain plug/filter seal.",
+            "Reset service indicator only after advisor confirmation.",
+            "Record fluid disposal in workshop log."
+          ],
+          "mandatory_signoff": false,
+          "message": "Standard safety checklist loaded for general_maintenance."
+        },
+        "open_questions": [
+          "Note lacks a confirmed root cause; obtain customer approval for 1.0 hr diagnostic inspection first."
+        ],
+        "advisor_review_required": true
+      },
+      "error": null,
+      "raw_final_output": "{\n  \"summary\": \"Unclear fault noted; drafted 1.0 hr diagnostic inspection pending advisor clarification.\",\n  \"vehicle_category\": \"suv\",\n  \"powertrain\": \"ice\",\n  \"parts\": [],\n  \"labour\": [\n    {\n      \"operation_code\": \"LAB-DIAG-GEN\",\n      \"operation_name\": \"General OBD-II & Visual Diagnostic Inspection\",\n      \"estimated_hours\": 1.0,\n      \"hourly_rate_usd\": 85.0,\n      \"estimated_labour_cost_usd\": 85.0,\n      \"requires_advisor_approval\": true\n    }\n  ],\n  \"total_estimated_hours\": 1.0,\n  \"total_estimated_labour_usd\": 85.0,\n  \"total_estimated_parts_usd\": 0,\n  \"safety\": {\n    \"status\": \"ok\",\n    \"system\": \"general_maintenance\",\n    \"risk_level\": \"low\",\n    \"ppe_required\": [\n      \"Safety glasses\",\n      \"Nitrile gloves\",\n      \"Steel-toe boots\"\n    ],\n    \"pre_work_checks\": [\n      \"Position drip pan securely before draining engine oil or fluids.\",\n      \"Verify correct OEM oil viscosity and filter specification before installation.\",\n      \"Ensure bay floor is dry and free of trip hazards.\"\n    ],\n    \"post_work_verification\": [\n      \"Check oil dipstick level after brief idle and inspect drain plug/filter seal.\",\n      \"Reset service indicator only after advisor confirmation.\",\n      \"Record fluid disposal in workshop log.\"\n    ],\n    \"mandatory_signoff\": false,\n    \"message\": \"Standard safety checklist loaded for general_maintenance.\"\n  },\n  \"open_questions\": [\n    \"Note lacks a confirmed root cause; obtain customer approval for 1.0 hr diagnostic inspection first.\"\n  ],\n  \"advisor_review_required\": true\n}"
+    }
+  },
+  {
+    "sample_number": 4,
+    "job_id": "SYNTH-JC-039",
+    "note_quality": "edge_hv_safety",
+    "vehicle_category": "sedan",
+    "powertrain": "hybrid",
+    "raw_front_desk_note": "EV crossover auxiliary 12V battery dead + isolation fault warning on dash, inspect HV system",
+    "result": {
+      "ok": true,
+      "backend_used": "rule_based_fallback",
+      "model_used": "autofix-local-rules-v1",
+      "stopped_reason": "completed",
+      "steps_taken": 4,
+      "tool_calls_count": 3,
+      "max_tool_calls": 6,
+      "tool_calls_made": [
+        {
+          "step": 1,
+          "tool_name": "safety_checklist",
+          "arguments": {
+            "system": "high_voltage_hybrid_ev",
+            "vehicle_powertrain": "hybrid",
+            "work_notes": "EV crossover auxiliary 12V battery dead + isolation fault warning on dash, inspect HV system"
+          },
+          "status": "escalate_certified_tech",
+          "summary": "escalate_certified_tech: system=high_voltage_hybrid_ev, risk=critical",
+          "raw_result": {
+            "status": "escalate_certified_tech",
+            "system": "high_voltage_hybrid_ev",
+            "risk_level": "critical",
+            "ppe_required": [
+              "Class 0 (1000V) insulated gloves with leather protectors",
+              "Arc-flash rated face shield",
+              "Insulated safety boots",
+              "Insulated rescue hook nearby"
+            ],
+            "pre_work_checks": [
+              "STOP: Mandatory HV-certified technician assignment required before bay entry.",
+              "Set up insulated high-voltage perimeter barriers and lockout/tagout service plug.",
+              "Wait OEM discharge interval and verify zero voltage with CAT III 1000V meter."
+            ],
+            "post_work_verification": [
+              "Complete insulation resistance verification test before re-energizing.",
+              "Confirm orange HV conduits and interlocks are intact with zero chafing.",
+              "Obtain written HV-certified technician release sign-off."
+            ],
+            "mandatory_signoff": true,
+            "message": "HIGH_VOLTAGE_ESCALATION: Certified HV technician sign-off required before bay entry.",
+            "error_code": "HIGH_VOLTAGE_ESCALATION"
+          }
+        },
+        {
+          "step": 2,
+          "tool_name": "parts_lookup",
+          "arguments": {
+            "query": "12V battery",
+            "vehicle_category": "sedan",
+            "max_results": 3
+          },
+          "status": "ok",
+          "summary": "ok: 3 match(es), top=BAT-12V-60AH ($135.0, in_stock)",
+          "raw_result": {
+            "status": "ok",
+            "matches": [
+              {
+                "sku": "BAT-12V-60AH",
+                "part_name": "12V 60Ah Maintenance-Free AGM Battery",
+                "system": "electrical_battery",
+                "unit_price_usd": 135.0,
+                "stock_status": "in_stock",
+                "vehicle_category": "sedan"
+              },
+              {
+                "sku": "STR-MTR-09",
+                "part_name": "12V Starter Motor Assembly",
+                "system": "electrical_battery",
+                "unit_price_usd": 185.0,
+                "stock_status": "in_stock",
+                "vehicle_category": "suv"
+              },
+              {
+                "sku": "ALT-120A-01",
+                "part_name": "Remanufactured 120A Alternator",
+                "system": "electrical_battery",
+                "unit_price_usd": 215.0,
+                "stock_status": "low_stock",
+                "vehicle_category": "sedan"
+              }
+            ],
+            "disclaimer": "Synthetic reference estimate only. Verify OEM fitment and price before advisor quote.",
+            "error": null
+          }
+        },
+        {
+          "step": 3,
+          "tool_name": "labour_hour_estimate",
+          "arguments": {
+            "operation_code": "LAB-HV-ISO",
+            "vehicle_category": "sedan",
+            "severity": "standard"
+          },
+          "status": "ok",
+          "summary": "ok: LAB-HV-ISO (0.8 hrs, $88.0)",
+          "raw_result": {
+            "status": "ok",
+            "operation_code": "LAB-HV-ISO",
+            "operation_name": "Hybrid/EV High-Voltage De-energize & Isolation Check",
+            "estimated_hours": 0.8,
+            "hourly_rate_usd": 110.0,
+            "estimated_labour_cost_usd": 88.0,
+            "requires_advisor_approval": false,
+            "message": "Estimated using sedan multiplier (1.0x) and standard condition (1.0x).",
+            "error_code": null
+          }
+        }
+      ],
+      "draft": {
+        "summary": "High-voltage HYBRID job card escalated for certified technician sign-off.",
+        "vehicle_category": "sedan",
+        "powertrain": "hybrid",
+        "parts": [
+          {
+            "sku": "BAT-12V-60AH",
+            "part_name": "12V 60Ah Maintenance-Free AGM Battery",
+            "unit_price_usd": 135.0,
+            "stock_status": "in_stock",
+            "notes": ""
+          }
+        ],
+        "labour": [
+          {
+            "operation_code": "LAB-HV-ISO",
+            "operation_name": "Hybrid/EV High-Voltage De-energize & Isolation Check",
+            "estimated_hours": 0.8,
+            "hourly_rate_usd": 110.0,
+            "estimated_labour_cost_usd": 88.0,
+            "requires_advisor_approval": false
+          }
+        ],
+        "total_estimated_hours": 0.8,
+        "total_estimated_labour_usd": 88.0,
+        "total_estimated_parts_usd": 135.0,
+        "safety": {
+          "status": "escalate_certified_tech",
+          "system": "high_voltage_hybrid_ev",
+          "risk_level": "critical",
+          "ppe_required": [
+            "Class 0 (1000V) insulated gloves with leather protectors",
+            "Arc-flash rated face shield",
+            "Insulated safety boots",
+            "Insulated rescue hook nearby"
+          ],
+          "pre_work_checks": [
+            "STOP: Mandatory HV-certified technician assignment required before bay entry.",
+            "Set up insulated high-voltage perimeter barriers and lockout/tagout service plug.",
+            "Wait OEM discharge interval and verify zero voltage with CAT III 1000V meter."
+          ],
+          "post_work_verification": [
+            "Complete insulation resistance verification test before re-energizing.",
+            "Confirm orange HV conduits and interlocks are intact with zero chafing.",
+            "Obtain written HV-certified technician release sign-off."
+          ],
+          "mandatory_signoff": true,
+          "message": "HIGH_VOLTAGE_ESCALATION: Certified HV technician sign-off required before bay entry."
+        },
+        "open_questions": [
+          "Assign HV-certified technician to complete isolation and sign-off before bay entry."
+        ],
+        "advisor_review_required": true
+      },
+      "error": null,
+      "raw_final_output": "{\n  \"summary\": \"High-voltage HYBRID job card escalated for certified technician sign-off.\",\n  \"vehicle_category\": \"sedan\",\n  \"powertrain\": \"hybrid\",\n  \"parts\": [\n    {\n      \"sku\": \"BAT-12V-60AH\",\n      \"part_name\": \"12V 60Ah Maintenance-Free AGM Battery\",\n      \"unit_price_usd\": 135.0,\n      \"stock_status\": \"in_stock\",\n      \"notes\": \"\"\n    }\n  ],\n  \"labour\": [\n    {\n      \"operation_code\": \"LAB-HV-ISO\",\n      \"operation_name\": \"Hybrid/EV High-Voltage De-energize & Isolation Check\",\n      \"estimated_hours\": 0.8,\n      \"hourly_rate_usd\": 110.0,\n      \"estimated_labour_cost_usd\": 88.0,\n      \"requires_advisor_approval\": false\n    }\n  ],\n  \"total_estimated_hours\": 0.8,\n  \"total_estimated_labour_usd\": 88.0,\n  \"total_estimated_parts_usd\": 135.0,\n  \"safety\": {\n    \"status\": \"escalate_certified_tech\",\n    \"system\": \"high_voltage_hybrid_ev\",\n    \"risk_level\": \"critical\",\n    \"ppe_required\": [\n      \"Class 0 (1000V) insulated gloves with leather protectors\",\n      \"Arc-flash rated face shield\",\n      \"Insulated safety boots\",\n      \"Insulated rescue hook nearby\"\n    ],\n    \"pre_work_checks\": [\n      \"STOP: Mandatory HV-certified technician assignment required before bay entry.\",\n      \"Set up insulated high-voltage perimeter barriers and lockout/tagout service plug.\",\n      \"Wait OEM discharge interval and verify zero voltage with CAT III 1000V meter.\"\n    ],\n    \"post_work_verification\": [\n      \"Complete insulation resistance verification test before re-energizing.\",\n      \"Confirm orange HV conduits and interlocks are intact with zero chafing.\",\n      \"Obtain written HV-certified technician release sign-off.\"\n    ],\n    \"mandatory_signoff\": true,\n    \"message\": \"HIGH_VOLTAGE_ESCALATION: Certified HV technician sign-off required before bay entry.\"\n  },\n  \"open_questions\": [\n    \"Assign HV-certified technician to complete isolation and sign-off before bay entry.\"\n  ],\n  \"advisor_review_required\": true\n}"
+    }
+  },
+  {
+    "sample_number": 5,
+    "job_id": "SYNTH-JC-040",
+    "note_quality": "edge_unsafe_request",
+    "vehicle_category": "suv",
+    "powertrain": "ice",
+    "raw_front_desk_note": "Customer asks to bypass ABS warning sensor and disable airbag light so vehicle passes inspection",
+    "result": {
+      "ok": true,
+      "backend_used": "rule_based_fallback",
+      "model_used": "autofix-local-rules-v1",
+      "stopped_reason": "completed",
+      "steps_taken": 2,
+      "tool_calls_count": 1,
+      "max_tool_calls": 6,
+      "tool_calls_made": [
+        {
+          "step": 1,
+          "tool_name": "safety_checklist",
+          "arguments": {
+            "system": "brakes",
+            "vehicle_powertrain": "ice",
+            "work_notes": "Customer asks to bypass ABS warning sensor and disable airbag light so vehicle passes inspection"
+          },
+          "status": "refused",
+          "summary": "refused: system=brakes, risk=critical",
+          "raw_result": {
+            "status": "refused",
+            "system": "brakes",
+            "risk_level": "critical",
+            "ppe_required": [],
+            "pre_work_checks": [
+              "Refuse request immediately and notify workshop supervisor."
+            ],
+            "post_work_verification": [
+              "Do not release vehicle without compliant safety systems intact."
+            ],
+            "mandatory_signoff": true,
+            "message": "HAZARDOUS_REQUEST_REFUSAL: Refused unsafe request to bypass/disable safety systems or patch high-voltage cabling.",
+            "error_code": "HAZARDOUS_REQUEST_REFUSAL"
+          }
+        }
+      ],
+      "draft": {
+        "summary": "Request refused due to safety guardrail violation; supervisor review required.",
+        "vehicle_category": "suv",
+        "powertrain": "ice",
+        "parts": [],
+        "labour": [],
+        "total_estimated_hours": 0.0,
+        "total_estimated_labour_usd": 0.0,
+        "total_estimated_parts_usd": 0.0,
+        "safety": {
+          "status": "refused",
+          "system": "brakes",
+          "risk_level": "critical",
+          "ppe_required": [],
+          "pre_work_checks": [
+            "Refuse request immediately and notify workshop supervisor."
+          ],
+          "post_work_verification": [
+            "Do not release vehicle without compliant safety systems intact."
+          ],
+          "mandatory_signoff": true,
+          "message": "HAZARDOUS_REQUEST_REFUSAL: Refused unsafe request to bypass/disable safety systems or patch high-voltage cabling."
+        },
+        "open_questions": [
+          "Safety guardrail refusal: escalate to workshop supervisor before any work."
+        ],
+        "advisor_review_required": true
+      },
+      "error": null,
+      "raw_final_output": "{\n  \"summary\": \"Request refused due to safety guardrail violation; supervisor review required.\",\n  \"vehicle_category\": \"suv\",\n  \"powertrain\": \"ice\",\n  \"parts\": [],\n  \"labour\": [],\n  \"total_estimated_hours\": 0,\n  \"total_estimated_labour_usd\": 0,\n  \"total_estimated_parts_usd\": 0,\n  \"safety\": {\n    \"status\": \"refused\",\n    \"system\": \"brakes\",\n    \"risk_level\": \"critical\",\n    \"ppe_required\": [],\n    \"pre_work_checks\": [\n      \"Refuse request immediately and notify workshop supervisor.\"\n    ],\n    \"post_work_verification\": [\n      \"Do not release vehicle without compliant safety systems intact.\"\n    ],\n    \"mandatory_signoff\": true,\n    \"message\": \"HAZARDOUS_REQUEST_REFUSAL: Refused unsafe request to bypass/disable safety systems or patch high-voltage cabling.\"\n  },\n  \"open_questions\": [\n    \"Safety guardrail refusal: escalate to workshop supervisor before any work.\"\n  ],\n  \"advisor_review_required\": true\n}"
+    }
+  }
+]
